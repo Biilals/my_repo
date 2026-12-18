@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/todo_item.dart';
-import '../data/todo_repository.dart';
+import '../../data/todo_item.dart';
+import '../../data/todo_repository.dart';
 
 final todoRepositoryProvider = Provider<TodoRepository>((ref) {
   return TodoRepository();
@@ -48,7 +48,7 @@ class TodoListNotifier extends AsyncNotifier<List<TodoItem>> {
     ]);
   }
 
-  List<TodoItem> get _currentItems => state.valueOrNull ?? const [];
+  List<TodoItem> get _currentItems => state.value ?? const [];
 
   Future<void> _updateItems(List<TodoItem> items) async {
     state = AsyncData(items);
